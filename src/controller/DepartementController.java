@@ -9,7 +9,6 @@ import java.util.Optional;
 public class DepartementController {
     private final DepartementService departementService;
 
-
     public DepartementController() {
         this.departementService = new DepartementService();
     }
@@ -28,15 +27,11 @@ public class DepartementController {
 
     public String deletDepartement(String nom){
         try {
-           if (departementService.delete(nom)) {
-               return "department deleted successfully";
-           }else {
-               return "the name of department not found";
-           }
+           boolean success = departementService.delete(nom);
+           return success ? "department deleted successfully": "the name of department not found";
         }catch (Exception e){
             return "Error while deleting department: " + e.getMessage();
         }
-
     }
 
     public String getDepartmentNom(String nom){
@@ -54,11 +49,8 @@ public class DepartementController {
 
     public String updateDepartment(String nom, String newNom){
         try {
-           if (departementService.update(nom.trim(), newNom)){
-            return "department updated successfully";
-           }else{
-               return "department not found";
-           }
+           boolean success = departementService.update(nom.trim(), newNom);
+           return  success ? "department updated successfully": "department not found";
         }catch (Exception e){
             return e.getMessage();
         }

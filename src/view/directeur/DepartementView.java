@@ -54,13 +54,10 @@ public class DepartementView {
         String email = scanner.nextLine();
         System.out.println("enter password: ");
         String password = scanner.nextLine();
-        System.out.println("chose the type of agent enter \n1 DIRECTED \n2 RESPONSIBLE \n3 OUVRIER \n4 STAGIAIRE");
-        int agentType = scanner.nextInt();
-        scanner.nextLine();
         System.out.println("enter name of department: ");
         String departmentName = scanner.nextLine();
-        agentController.createAgent(departmentName, firstName, lastName, email, password, agentType);
+        String message = agentController.createResponsable(departmentName, firstName, lastName, email, password);
+        System.out.println(message);
     }
-
 
 }

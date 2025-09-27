@@ -16,13 +16,11 @@ public class DbConnection {
         try {
             try {
                 Class.forName("org.mariadb.jdbc.Driver");
-                System.out.println("Driver loaded successfully");
             } catch (ClassNotFoundException e) {
                 System.err.println(" Driver not found");
                 throw new RuntimeException(e);
             }
             connection = DriverManager.getConnection(URL, USERNAME, PASSWORD);
-            System.out.println("Database connected");
         } catch (SQLException e) {
             e.printStackTrace();
             System.out.println("Connection failed");

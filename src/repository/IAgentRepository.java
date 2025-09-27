@@ -7,9 +7,6 @@ import java.util.Optional;
 
 public interface IAgentRepository {
 
-
-
-
     Optional<Agent> findById(int idAgent);
     List<Agent> findAll();
     List<Agent> findByDepartement(int departementId);
@@ -17,9 +14,7 @@ public interface IAgentRepository {
     Agent findByEmail(String email);
     List<Agent> findByNom(String nom);
     List<Agent> findByPrenom(String prenom);
-
     List<Agent> getClassementByPayment();
     int getTotalNumber();
-
 
 }
