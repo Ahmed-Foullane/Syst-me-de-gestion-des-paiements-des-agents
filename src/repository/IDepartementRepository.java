@@ -7,10 +7,10 @@ import java.util.Optional;
 public interface IDepartementRepository {
 
 
-    Optional<Departement> findDepartementById(int idDepartement);
-    List<Departement> findAllDepartements();
-    Optional<Departement> findDepartementByNom(String nom);
-    Optional<Departement> findDepartementByResponsable(int responsableId);
+    Optional<Departement> findById(int idDepartement);
+    List<Departement> findAll();
+    Optional<Departement> findByNom(String nom);
+    Optional<Departement> findByResponsable(int responsableId);
 
 
 }

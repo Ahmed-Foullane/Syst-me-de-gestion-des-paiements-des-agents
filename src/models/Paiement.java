@@ -10,6 +10,7 @@ public class Paiement {
     private Agent agent;
     private Date datePaiement;
     private boolean conditionValidee;
+    private Agent initiator;
 
     public Paiement(int idPaiement, TypePaiement type, double montant, String motif, Agent agent, Date datePaiement, boolean conditionValidee) {
         this.idPaiement = idPaiement;
@@ -77,6 +78,14 @@ public class Paiement {
         this.conditionValidee = conditionValidee;
     }
 
+    public void setInitiator(Agent initiator){
+        this.initiator = initiator;
+    }
+
+    public Agent getInitiator(){
+        return this.initiator;
+    }
+
     @Override
     public String toString() {
         return "Paiement{" +
@@ -87,6 +96,7 @@ public class Paiement {
                 ", agent=" + agent +
                 ", date paiement=" + datePaiement +
                 ", condition validee=" + conditionValidee +
+                ", initiator = " + initiator +
                 '}';
     }
 }

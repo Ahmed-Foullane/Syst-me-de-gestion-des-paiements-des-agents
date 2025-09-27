@@ -1,6 +1,6 @@
 CREATE TABLE Departement (
     idDepartement INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(100)
+    nom VARCHAR(100) unique
 );
 
 CREATE TABLE Agent (
@@ -20,8 +20,11 @@ CREATE TABLE Paiement (
     montant DOUBLE,
     datePaiement DATE,
     motif VARCHAR(255),
-    idAgent INT,
-    conditionValidee BOOLEAN,
-    FOREIGN KEY (idAgent) REFERENCES Agent(idAgent)
+    idAgent INT NOT NULL ,
+    initiator_id INT Not NULL,
+    conditionValidee BOOLEAN DEFAULT FALSE,
+    FOREIGN KEY (idAgent) REFERENCES Agent(idAgent),
+    FOREIGN KEY (initiator_id) REFERENCES Agent(idAgent)
 );
 
+drop table Paiement;

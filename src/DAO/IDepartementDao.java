@@ -5,7 +5,7 @@ import models.Departement;
 public interface IDepartementDao {
 
     void save(Departement departement);
-    boolean update(Departement departement);
-    boolean delete(int idDepartement);
+    boolean edite(Departement departement);
+    boolean remove(String nom);
 
 }

@@ -9,11 +9,11 @@ public interface IPaiementRepository {
 
 
 
-    Optional<Paiement> findPaiementById(int idPaiement);
-    List<Paiement> findAllPaiements();
-    List<Paiement> findPaiementsByAgent(int agentId);
-    List<Paiement> findPaiementsByType(TypePaiement typePaiement);
-    List<Paiement> findPaiementsByMotif(String motif);
+    Optional<Paiement> findById(int idPaiement);
+    List<Paiement> findAll();
+    List<Paiement> findByAgent(int agentId);
+    List<Paiement> findByType(TypePaiement typePaiement);
+    List<Paiement> findByMotif(String motif);
 
     double calculateAverageSalary();
 

@@ -1,15 +1,12 @@
 package DAO.impl;
 
 import DAO.IDepartementDao;
-import models.Agent;
-import models.Departement;
-import models.TypeAgent;
-import utils.DbConnection;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import models.Departement;
+import utils.DbConnection;
 
 public class DepartementDaoImpl implements IDepartementDao {
     private Connection connection;
@@ -35,12 +32,12 @@ public class DepartementDaoImpl implements IDepartementDao {
                 }
             }
         }catch (SQLException e){
-            e.printStackTrace();;
+            throw new RuntimeException(e);
         }
     }
 
     @Override
-    public boolean update(Departement departement) {
+    public boolean edite(Departement departement) {
         int rowsAffected = 0;
         try {
             String query = "UPDATE set nom = ? where id = ?";
@@ -48,23 +45,21 @@ public class DepartementDaoImpl implements IDepartementDao {
             stmt.setString(1, departement.getNom());
              rowsAffected = stmt.executeUpdate();
         }catch (SQLException e){
-            e.printStackTrace();
+            throw new RuntimeException(e);
 
         }
-        return rowsAffected > 0 ? true: false;
+        return rowsAffected > 0 ;
     }
 
     @Override
-    public boolean delete(int idDepartement) {
-        int rowsAffected = 0;
-        try {
-            String query = "DELETE from Departement where id = ?";
-            PreparedStatement stmt = connection.prepareStatement(query);
-            stmt.setInt(1, idDepartement);
-            rowsAffected = stmt.executeUpdate();
-        }catch (SQLException e){
-            e.printStackTrace();
+    public boolean remove(String nom) {
+        String query = "DELETE FROM Departement WHERE nom = ?";
+        try (PreparedStatement stmt = connection.prepareStatement(query)) {
+            stmt.setString(1, nom);
+            int rowsAffected = stmt.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
-        return rowsAffected > 0 ? true: false;
     }
 }

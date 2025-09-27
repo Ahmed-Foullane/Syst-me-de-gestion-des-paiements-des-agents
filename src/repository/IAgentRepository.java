@@ -10,16 +10,16 @@ public interface IAgentRepository {
 
 
 
-    Optional<Agent> findAgentById(int idAgent);
-    List<Agent> findAllAgents();
-    List<Agent> findAgentsByDepartement(int departementId);
-    List<Agent> findAgentsByType(TypeAgent typeAgent);
-    Agent findAgentByEmail(String email);
-    List<Agent> findAgentsByNom(String nom);
-    List<Agent> findAgentsByPrenom(String prenom);
+    Optional<Agent> findById(int idAgent);
+    List<Agent> findAll();
+    List<Agent> findByDepartement(int departementId);
+    List<Agent> findByType(TypeAgent typeAgent);
+    Agent findByEmail(String email);
+    List<Agent> findByNom(String nom);
+    List<Agent> findByPrenom(String prenom);
 
-    List<Agent> getAgentsClassementByPayment();
-    int getTotalNumberOfAgents();
+    List<Agent> getClassementByPayment();
+    int getTotalNumber();
 
 
 }
