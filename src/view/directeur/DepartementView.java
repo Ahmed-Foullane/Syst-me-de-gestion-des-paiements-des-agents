@@ -34,5 +34,14 @@ public class DepartementView {
         System.out.println(message);
     }
 
+    public static void updateDepartment(){
+        System.out.println("enter the name of department to update: ");
+        String nom = scanner.nextLine();
+        System.out.println("enter the new name of the department: ");
+        String newNom = scanner.nextLine();
+        String message = departementController.updateDepartment(nom, newNom);
+        System.out.println(message);
+    }
+
 
 }

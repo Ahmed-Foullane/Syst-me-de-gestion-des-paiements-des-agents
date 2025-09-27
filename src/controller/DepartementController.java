@@ -52,4 +52,16 @@ public class DepartementController {
         }
     }
 
+    public String updateDepartment(String nom, String newNom){
+        try {
+           if (departementService.update(nom.trim(), newNom)){
+            return "department updated successfully";
+           }else{
+               return "department not found";
+           }
+        }catch (Exception e){
+            return e.getMessage();
+        }
+    }
+
 }

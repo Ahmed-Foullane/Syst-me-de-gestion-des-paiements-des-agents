@@ -26,9 +26,15 @@ public class DepartementService {
     }
 
 
-    public boolean update(Departement departement){
-        return departementDao.edite(departement);
+    public boolean update(String nom, String newNom){
+        Optional<Departement> dp = departementRepository.findByNom(nom);
+        if (dp.isPresent()){
+          Departement newDepartment = new Departement(newNom, dp.get().getIdDepartement());
+          return departementDao.edite(newDepartment);
+        }
+        return false;
     }
+
 
     public Optional<Departement> getByNom(String nom){
         return departementRepository.findByNom(nom);

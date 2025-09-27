@@ -5,6 +5,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Optional;
+
 import models.Departement;
 import utils.DbConnection;
 
@@ -19,7 +21,6 @@ public class DepartementDaoImpl implements IDepartementDao {
     public void save(Departement departement) {
 
         try {
-
             String query = "INSERT INTO Departement (nom) VALUES(?)";
             PreparedStatement stmt = connection.prepareStatement(query, PreparedStatement.RETURN_GENERATED_KEYS);
             stmt.setString(1, departement.getNom());
@@ -39,14 +40,13 @@ public class DepartementDaoImpl implements IDepartementDao {
     @Override
     public boolean edite(Departement departement) {
         int rowsAffected = 0;
-        try {
-            String query = "UPDATE set nom = ? where id = ?";
-            PreparedStatement stmt = connection.prepareStatement(query);
+            String query = "UPDATE Departement set nom = ? where IdDepartement = ?";
+        try (PreparedStatement stmt = connection.prepareStatement(query)){
             stmt.setString(1, departement.getNom());
+            stmt.setInt(2, departement.getIdDepartement());
              rowsAffected = stmt.executeUpdate();
         }catch (SQLException e){
             throw new RuntimeException(e);
-
         }
         return rowsAffected > 0 ;
     }
