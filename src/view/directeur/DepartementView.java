@@ -27,5 +27,12 @@ public class DepartementView {
         System.out.println(message);
     }
 
+    public static void  searchDepartmentByNameForm(){
+        System.out.println("enter the name of the department to search: ");
+        String nom = scanner.nextLine();
+        String message = departementController.getDepartmentNom(nom);
+        System.out.println(message);
+    }
+
 
 }

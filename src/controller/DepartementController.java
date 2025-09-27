@@ -1,7 +1,10 @@
 package controller;
 
 import Service.DepartementService;
+import models.Departement;
 import validation.DepartementValdation;
+
+import java.util.Optional;
 
 public class DepartementController {
     private final DepartementService departementService;
@@ -34,6 +37,19 @@ public class DepartementController {
             return "Error while deleting department: " + e.getMessage();
         }
 
+    }
+
+    public String getDepartmentNom(String nom){
+        try {
+            Optional<Departement> department = departementService.getByNom(nom.trim());
+            if (department.isPresent()){
+                return "department found" + department;
+            }else {
+                return "no department found with this name";
+            }
+        }catch (Exception e){
+            return e.getMessage();
+        }
     }
 
 }

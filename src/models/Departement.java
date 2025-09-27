@@ -6,7 +6,7 @@ public class Departement {
     private int idDepartement;
     private String nom;
     private Agent responsable;
-    private HashSet<Agent> agents;
+    private HashSet<Agent> agents = new HashSet<>();
 
     public Departement(int idDepartement, String nom, Agent responsable){
         this.nom = nom;
@@ -16,6 +16,10 @@ public class Departement {
 
     public Departement(String nom){
         this.nom = nom;
+    }
+    public Departement(String nom, int idDepartement){
+        this.nom = nom;
+        this.idDepartement = idDepartement;
     }
 
 
