@@ -16,7 +16,7 @@ public class Agent extends Peronne {
         this.departement = departement;
         this.paiements = paiements;
     }
-    public Agent(String nom, String prenom, String email, String motDepasse, TypeAgent typeAgent, Departement departement, ArrayList<Paiement> paiements) {
+    public Agent(String nom, String prenom, String email, String motDepasse, TypeAgent typeAgent, Departement departement) {
         super(nom, prenom, email, motDepasse);
         this.typeAgent = typeAgent;
         this.departement = departement;

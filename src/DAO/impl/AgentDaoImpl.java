@@ -19,9 +19,8 @@ public class AgentDaoImpl implements IAgentDao {
 
     @Override
     public void save(Agent agent) {
-        try {
             String query = "INSERT INTO Agent (nom, prenom, email, motDePasse, typeAgent, IdDepartement) VALUES(?, ?, ?, ?, ?, ?) ";
-            PreparedStatement stmt = connection.prepareStatement(query, PreparedStatement.RETURN_GENERATED_KEYS);
+        try (PreparedStatement stmt = connection.prepareStatement(query, PreparedStatement.RETURN_GENERATED_KEYS)) {
             stmt.setString(1, agent.getNom());
             stmt.setString(2, agent.getPrenom());
             stmt.setString(3, agent.getEmail());

@@ -12,5 +12,4 @@ public interface IDepartementRepository {
     Optional<Departement> findByNom(String nom);
     Optional<Departement> findByResponsable(int responsableId);
 
-
 }

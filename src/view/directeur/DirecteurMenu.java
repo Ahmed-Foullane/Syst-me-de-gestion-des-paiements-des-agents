@@ -12,6 +12,7 @@ public class DirecteurMenu {
         System.out.println("Enter Number 2 to delete department: ");
         System.out.println("Enter Number 3 to search for department: ");
         System.out.println("Enter Number 4 to update department name: ");
+        System.out.println("Enter Number 5 to create agent: ");
         int option = sc.nextInt();
         switch (option){
             case 1:
@@ -27,7 +28,11 @@ public class DirecteurMenu {
                 directeurMenu();
                 break;
             case 4:
-                DepartementView.updateDepartment();
+                DepartementView.updateDepartmentForm();
+                directeurMenu();
+                break;
+            case 5:
+                DepartementView.createAgentForm();
                 directeurMenu();
             default:
                 System.out.println("invalid option");

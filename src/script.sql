@@ -26,5 +26,3 @@ CREATE TABLE Paiement (
     FOREIGN KEY (idAgent) REFERENCES Agent(idAgent),
     FOREIGN KEY (initiator_id) REFERENCES Agent(idAgent)
 );
-
-drop table Paiement;
