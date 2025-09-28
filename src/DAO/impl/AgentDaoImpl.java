@@ -44,15 +44,15 @@ public class AgentDaoImpl implements IAgentDao {
     @Override
     public boolean update(Agent agent) {
         int rowsUpdated = 0;
-        try {
-            String query = "UPDAT Agent set nom, prenom, email, motDePasse, typeAgent, idDepartement";
-            PreparedStatement stmt = connection.prepareStatement(query);
+            String query = "UPDATE Agent set nom = ?, prenom = ?, email = ?, motDePasse = ? , typeAgent = ?, idDepartement = ? where idAgent = ?";
+        try (PreparedStatement stmt = connection.prepareStatement(query)){
             stmt.setString(1, agent.getNom());
             stmt.setString(2, agent.getPrenom());
             stmt.setString(3, agent.getEmail());
             stmt.setString(4, agent.getMotDepasse());
             stmt.setString(5, agent.getTypeAgent());
             stmt.setInt(6, agent.getDepartement().getIdDepartement());
+            stmt.setInt(7, agent.getIdAgent());
             rowsUpdated = stmt.executeUpdate();
         }catch (SQLException e){
             e.printStackTrace();
@@ -63,9 +63,8 @@ public class AgentDaoImpl implements IAgentDao {
     @Override
     public boolean delete(int idAgent) {
         int rowsUpdated = 0;
-        try {
-            String query = "DELETE FROM Agent WHERE id = ?";
-            PreparedStatement stmt = connection.prepareStatement(query);
+            String query = "DELETE FROM Agent WHERE idAgent = ?";
+        try (PreparedStatement stmt = connection.prepareStatement(query)){
             stmt.setInt(1, idAgent);
             rowsUpdated = stmt.executeUpdate();
         }catch (SQLException e){

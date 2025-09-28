@@ -7,12 +7,27 @@ public class ResponsibleMenu {
 
     public static void responsibleMenu(){
         System.out.println("----well come responsible----");
-        System.out.println("enter number 1 to create agent: ");
+        System.out.println("Enter number 1 to create agent: ");
+        System.out.println("Enter number 2 to delete agent: ");
+        System.out.println("Enter number 3 to display agent profile: ");
+        System.out.println("Enter number 4 to update agent: ");
         int option = sc.nextInt();
         switch (option){
             case 1:
-                ResponsibleView.createAgentView();
+                ResponsibleView.createAgentForm();
+                responsibleMenu();
                 break;
+            case 2:
+                ResponsibleView.deleteAgentForm();
+                responsibleMenu();
+                break;
+            case 3:
+                ResponsibleView.showAgentProfileByIdForm();
+                responsibleMenu();
+                break;
+            case 4:
+                ResponsibleView.updateAgentForm();
+                responsibleMenu();
         }
     }
 }

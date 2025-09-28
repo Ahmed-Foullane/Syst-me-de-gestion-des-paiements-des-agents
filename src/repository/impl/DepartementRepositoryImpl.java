@@ -44,7 +44,6 @@ public class DepartementRepositoryImpl implements IDepartementRepository {
         }
         return Optional.empty();
     }
-
     @Override
     public Optional<Departement> findByResponsable(int responsableId) {
         return Optional.empty();
