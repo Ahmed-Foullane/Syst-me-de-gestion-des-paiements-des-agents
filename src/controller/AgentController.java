@@ -2,18 +2,16 @@ package controller;
 
 import Service.AgentService;
 import Service.DepartementService;
-import models.Agent;
-import org.w3c.dom.ls.LSOutput;
-
 import java.util.Optional;
+import models.Agent;
 
 public class AgentController {
     private AgentService agentService;
     private DepartementService departementService;
 
-    public AgentController(){
-        agentService = new AgentService();
-        departementService = new DepartementService();
+    public AgentController(AgentService agentService, DepartementService departementService){
+        this.agentService = agentService;
+        this.departementService = departementService;
     }
 
     public String createResponsable(String nomDepartment, String nom, String prenom, String email, String motDepasse) {

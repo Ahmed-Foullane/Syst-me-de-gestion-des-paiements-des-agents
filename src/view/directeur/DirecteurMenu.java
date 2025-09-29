@@ -32,7 +32,7 @@ public class DirecteurMenu {
                 directeurMenu();
                 break;
             case 5:
-                DepartementView.createAgentForm();
+                DepartementView.createResponsableForm();
                 directeurMenu();
             default:
                 System.out.println("invalid option");

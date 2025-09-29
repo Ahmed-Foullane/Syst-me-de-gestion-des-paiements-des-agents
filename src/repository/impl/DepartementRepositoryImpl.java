@@ -8,14 +8,13 @@ import java.util.List;
 import java.util.Optional;
 import models.Departement;
 import repository.IDepartementRepository;
-import utils.DbConnection;
 
 public class DepartementRepositoryImpl implements IDepartementRepository {
 
     private Connection connection;
 
-    public DepartementRepositoryImpl(){
-        this.connection = DbConnection.getConnection();
+    public DepartementRepositoryImpl(Connection connection){
+        this.connection = connection;
     }
 
     @Override

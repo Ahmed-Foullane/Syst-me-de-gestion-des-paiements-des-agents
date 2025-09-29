@@ -1,23 +1,20 @@
 package Service;
 
 import DAO.IAgentDao;
-import DAO.impl.AgentDaoImpl;
+import java.util.Optional;
 import models.Agent;
 import models.Departement;
 import models.TypeAgent;
 import repository.IAgentRepository;
-import repository.impl.AgentRepositoryImpl;
-
-import java.util.Optional;
 
 public class AgentService {
         private IAgentDao agentDao;
         DepartementService departementService;
         IAgentRepository agentRepository;
-        public AgentService(){
-            agentDao = new AgentDaoImpl();
-            departementService = new DepartementService();
-            agentRepository = new AgentRepositoryImpl();
+        public AgentService(IAgentDao agentDao, DepartementService departementService, IAgentRepository agentRepository){
+            this.agentDao = agentDao;
+            this.departementService = departementService;
+            this.agentRepository = agentRepository;
         }
 
     public boolean create(String nomDepartment, String nom, String prenom, String email, String motDepasse) {
@@ -25,6 +22,7 @@ public class AgentService {
         if (dp.isEmpty()) {
             return false;
         }
+
 //        TypeAgent typeAgent = switch (option) {
 //            case 1 -> TypeAgent.DIRECTEUR;
 //            case 2 -> TypeAgent.RESPONSABLE_DEPARTEMENT;

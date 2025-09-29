@@ -1,20 +1,18 @@
 package DAO.impl;
 
 import DAO.IAgentDao;
-import models.Agent;
-import utils.DbConnection;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import models.Agent;
 
 
 public class AgentDaoImpl implements IAgentDao {
     private Connection connection;
 
-    public AgentDaoImpl(){
-        this.connection = DbConnection.getConnection();
+    public AgentDaoImpl(Connection connection){
+        this.connection = connection;
     }
 
     @Override

@@ -1,13 +1,13 @@
 package view.responsable;
 
+import config.AppConfig;
 import controller.AgentController;
-import models.Agent;
-
 import java.util.Optional;
 import java.util.Scanner;
+import models.Agent;
 
 public class ResponsibleView {
-    private static final AgentController agentController = new AgentController();
+    private static final AgentController agentController = AppConfig.getAgentController();
     private static final Scanner scanner = new Scanner(System.in);
 
     static void createAgentForm(){
@@ -39,7 +39,7 @@ public class ResponsibleView {
         System.out.println(message);
     }
 
-    public static void showAgentProfileByIdForm(){
+    public static void searchAgentByIdForm(){
         System.out.println("Enter the id of agent to display his profile: ");
         int id = scanner.nextInt();
         Optional<Agent> agent = agentController.getAgentById(id);

@@ -22,12 +22,15 @@ public class ResponsibleMenu {
                 responsibleMenu();
                 break;
             case 3:
-                ResponsibleView.showAgentProfileByIdForm();
+                ResponsibleView.searchAgentByIdForm();
                 responsibleMenu();
                 break;
             case 4:
                 ResponsibleView.updateAgentForm();
                 responsibleMenu();
+            default:
+                System.out.println("invalid option");
+                break;
         }
     }
 }

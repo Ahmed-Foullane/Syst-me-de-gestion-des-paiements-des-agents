@@ -1,19 +1,17 @@
 package Service;
 
 import DAO.IDepartementDao;
-import DAO.impl.DepartementDaoImpl;
 import java.util.Optional;
 import models.Departement;
 import repository.IDepartementRepository;
-import repository.impl.DepartementRepositoryImpl;
 
 public class DepartementService {
     private IDepartementDao departementDao;
     private IDepartementRepository departementRepository;
 
-    public DepartementService(){
-        departementDao = new DepartementDaoImpl();
-        departementRepository = new DepartementRepositoryImpl();
+    public DepartementService(IDepartementDao departementDao, IDepartementRepository departementRepository){
+        this.departementDao = departementDao;
+        this.departementRepository = departementRepository;
     }
 
     public void create(String nom){

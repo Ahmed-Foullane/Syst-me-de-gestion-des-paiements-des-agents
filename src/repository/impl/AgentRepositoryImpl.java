@@ -1,22 +1,20 @@
 package repository.impl;
 
-import models.Agent;
-import models.Departement;
-import models.TypeAgent;
-import repository.IAgentRepository;
-import utils.DbConnection;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
+import models.Agent;
+import models.Departement;
+import models.TypeAgent;
+import repository.IAgentRepository;
 
 public class AgentRepositoryImpl implements IAgentRepository {
     private Connection connection;
-    public AgentRepositoryImpl(){
-        connection = DbConnection.getConnection();
+    public AgentRepositoryImpl(Connection connection){
+        this.connection = connection;
     }
     @Override
     public Optional<Agent> findById(int idAgent) {

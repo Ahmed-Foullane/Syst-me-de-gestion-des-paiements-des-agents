@@ -1,16 +1,15 @@
 package controller;
 
 import Service.DepartementService;
+import java.util.Optional;
 import models.Departement;
 import validation.DepartementValdation;
-
-import java.util.Optional;
 
 public class DepartementController {
     private final DepartementService departementService;
 
-    public DepartementController() {
-        this.departementService = new DepartementService();
+    public DepartementController(DepartementService departementService) {
+        this.departementService = departementService;
     }
 
     public String createDepartement(String nom) {

@@ -5,16 +5,13 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Optional;
-
 import models.Departement;
-import utils.DbConnection;
 
 public class DepartementDaoImpl implements IDepartementDao {
     private Connection connection;
 
-    public DepartementDaoImpl(){
-        this.connection = DbConnection.getConnection();
+    public DepartementDaoImpl(Connection connection){
+        this.connection = connection;
     }
 
     @Override

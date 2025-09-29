@@ -1,14 +1,14 @@
 package view.directeur;
 
 
+import config.AppConfig;
 import controller.AgentController;
 import controller.DepartementController;
-
 import java.util.Scanner;
 
 public class DepartementView {
-    private static final DepartementController departementController = new DepartementController();
-    private static final AgentController agentController = new AgentController();
+    private static final DepartementController departementController = AppConfig.getDepartementController();
+    private static final AgentController agentController = AppConfig.getAgentController();
      private static final Scanner scanner = new Scanner(System.in);
 
     public static void createDepartmentForm(){
@@ -44,7 +44,7 @@ public class DepartementView {
         System.out.println(message);
     }
 
-    public static void createAgentForm(){
+    public static void createResponsableForm(){
         System.out.println("----enter agent info----");
         System.out.println("enter first name: ");
         String firstName = scanner.nextLine();
