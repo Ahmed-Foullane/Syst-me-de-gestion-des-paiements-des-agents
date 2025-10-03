@@ -15,8 +15,7 @@ public class AgentView {
 
     public static void showPersonalInfo(){
         var agent = agentController.getAgent();
-            System.out.println(agent.get());
-
+        agent.ifPresent(System.out::println);
     }
 
     public static void showDepartment(){

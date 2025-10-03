@@ -1,5 +1,7 @@
 package view.directeur;
 
+import view.App;
+
 import java.util.Scanner;
 
 public class DirecteurMenu {
@@ -17,6 +19,7 @@ public class DirecteurMenu {
         System.out.println("Enter number 7 to creat payment for you or responsible: ");
         System.out.println("Enter number 8 to delete payment: ");
         System.out.println("Enter number 9 to update payment: ");
+        System.out.println("Enter number 0 to exit:");
         int option = 0;
         try {
         option =  sc.nextInt();
@@ -26,6 +29,9 @@ public class DirecteurMenu {
             directeurMenu();
         }
         switch (option){
+            case 0:
+                System.out.println("loged out");
+                App.main(new String[0]);
             case 1:
                 DirecteurView.createDepartmentForm();
                 directeurMenu();

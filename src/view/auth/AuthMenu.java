@@ -7,7 +7,14 @@ public class AuthMenu {
     public static void authMenu(){
         System.out.println("--well come to auth menu--");
         System.out.println("Enter number 1 to login: ");
-        int option = scanner.nextInt();
+        int option = 0;
+        try {
+            option =  scanner.nextInt();
+        }catch (Exception e){
+            System.out.println("enter a valid number");
+            scanner.nextLine();
+            authMenu();
+        }
 
         switch (option){
             case 1:

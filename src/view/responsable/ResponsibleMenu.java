@@ -1,5 +1,7 @@
 package view.responsable;
 
+import view.App;
+
 import java.util.Scanner;
 
 public class ResponsibleMenu {
@@ -14,12 +16,19 @@ public class ResponsibleMenu {
         System.out.println("Enter number 5 to create payment: ");
         System.out.println("Enter number 6 to delete payment: ");
         System.out.println("Enter number 7 to update payment: ");
-        System.out.println("Enter number 0 to test: ");
-        int option = sc.nextInt();
+        System.out.println("Enter number 0 to exit: ");
+        int option = 0;
+        try {
+            option =  sc.nextInt();
+        }catch (Exception e){
+            System.out.println("enter a valid number");
+            sc.nextLine();
+            responsibleMenu();
+        }
         switch (option){
             case 0:
-                ResponsibleView.test();
-                responsibleMenu();
+                System.out.println("loged out");
+                App.main(new String[0]);
                 break;
             case 1:
                 ResponsibleView.createAgentForm();

@@ -1,5 +1,8 @@
 package view.agent;
 
+import com.sun.tools.javac.Main;
+import view.App;
+
 import java.util.Scanner;
 
 public class AgentMenu {
@@ -13,8 +16,20 @@ public class AgentMenu {
         System.out.println("Enter number 4 to filter payments by type");
         System.out.println("Enter number 5 to sort payments by amount");
         System.out.println("Enter number 6 to sort payments by date");
-        int option = sc.nextInt();
+        System.out.println("Enter number 0 to exit: ");
+        int option = 0;
+        try {
+            option =  sc.nextInt();
+        }catch (Exception e){
+            System.out.println("enter a valid number");
+            sc.nextLine();
+            agentMenu();
+        }
         switch (option){
+            case 0:
+                System.out.println("logged out");
+                App.main(new String[0]);
+                break;
             case 1:
                 AgentView.showPersonalInfo();
                 agentMenu();
