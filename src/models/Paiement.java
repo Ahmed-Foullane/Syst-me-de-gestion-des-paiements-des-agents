@@ -21,6 +21,14 @@ public class Paiement {
         this.datePaiement = datePaiement;
         this.conditionValidee = conditionValidee;
     }
+    public Paiement(TypePaiement type, double montant, String motif, Agent agent, Date datePaiement, boolean conditionValidee) {
+        this.type = type;
+        this.montant = montant;
+        this.motif = motif;
+        this.agent = agent;
+        this.datePaiement = datePaiement;
+        this.conditionValidee = conditionValidee;
+    }
 
     public int getIdPaiement() {
         return idPaiement;

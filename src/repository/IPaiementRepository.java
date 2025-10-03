@@ -16,5 +16,4 @@ public interface IPaiementRepository {
     List<Paiement> findByMotif(String motif);
 
     double calculateAverageSalary();
-
 }

@@ -20,6 +20,11 @@ public class Agent extends Peronne {
         this.typeAgent = typeAgent;
         this.departement = departement;
     }
+    public Agent(String nom, String prenom, String email, String motDepasse,int id, TypeAgent typeAgent) {
+        super(nom, prenom, email, motDepasse);
+        this.typeAgent = typeAgent;
+        this.idAgent = id;
+    }
 
     public int getIdAgent() {
         return idAgent;

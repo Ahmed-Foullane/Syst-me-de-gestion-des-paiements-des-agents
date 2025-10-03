@@ -20,21 +20,24 @@ public class DepartementController {
         } catch (IllegalArgumentException e) {
             return "Validation error: " + e.getMessage();
         } catch (Exception e) {
-            return "Error while creating department: " + e.getMessage();
+            return e.getMessage();
         }
     }
+
 
     public String deletDepartement(String nom){
         try {
+            DepartementValdation.validateName(nom);
            boolean success = departementService.delete(nom);
            return success ? "department deleted successfully": "the name of department not found";
-        }catch (Exception e){
-            return "Error while deleting department: " + e.getMessage();
+        } catch (Exception e){
+            return e.getMessage();
         }
     }
 
-    public String getDepartmentNom(String nom){
+    public String getDepartmentByNom(String nom){
         try {
+            DepartementValdation.validateName(nom);
             Optional<Departement> department = departementService.getByNom(nom.trim());
             if (department.isPresent()){
                 return "department found" + department;
@@ -50,6 +53,16 @@ public class DepartementController {
         try {
            boolean success = departementService.update(nom.trim(), newNom);
            return  success ? "department updated successfully": "department not found";
+        }catch (Exception e){
+            return e.getMessage();
+        }
+    }
+
+    public String changeResponsibleOfDepartment(int idNewResponsible, String nomDepartment){
+        try {
+          departementService.changeDepartmentResponsible(idNewResponsible, nomDepartment);
+          return "responsible set successfully";
+
         }catch (Exception e){
             return e.getMessage();
         }

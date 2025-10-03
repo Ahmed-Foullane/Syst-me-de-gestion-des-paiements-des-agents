@@ -1,14 +1,21 @@
 package view.responsable;
 
-import config.AppConfig;
+import config.ApplicationInitializer;
 import controller.AgentController;
+import controller.PaiementController;
+import java.util.Date;
 import java.util.Optional;
 import java.util.Scanner;
 import models.Agent;
 
 public class ResponsibleView {
-    private static final AgentController agentController = AppConfig.getAgentController();
+    private static final AgentController agentController = ApplicationInitializer.getAgentController();
+    private static final PaiementController paiementController = ApplicationInitializer.getPaiementController();
     private static final Scanner scanner = new Scanner(System.in);
+
+    static void test(){
+        paiementController.test();
+    }
 
     static void createAgentForm(){
         System.out.println("----Enter agent info----");
@@ -79,5 +86,65 @@ public class ResponsibleView {
             System.out.println("there's no agent with this id");
         }
 
+    }
+
+    public static void createPaymentForm(){
+       // int typePaiement, double montant, String motif, Date datePaiement,int idAgent,boolean conditionValidee
+        System.out.println("Enter your responsible id: ");
+        int idResponsible = scanner.nextInt();
+        System.out.println("Enter type of payment: ");
+        System.out.println("1 SALAIRE");
+        System.out.println("2 PRIME");
+        System.out.println("3 BONUS");
+        System.out.println("4 INDMNITE");
+        int option = scanner.nextInt();
+        System.out.println("Enter montane: ");
+        double montane = scanner.nextDouble();
+        scanner.nextLine();
+        System.out.println("Enter motif: ");
+        String motif = scanner.nextLine();
+        Date date = new Date();
+        System.out.println("Enter agent id: ");
+        int idAgent = scanner.nextInt();
+        scanner.nextLine();
+        System.out.println("Enter 1 if condition is valid enter 0 if not: ");
+        int num = scanner.nextInt();
+        scanner.nextLine();
+        boolean condationValid = (num == 1);
+        String message = paiementController.createPaiement(idResponsible, option, montane, motif, date,idAgent, condationValid);
+        System.out.println(message);
+    }
+
+    public static void deletePaymentForm(){
+        System.out.println("Enter the id of payment to delete: ");
+        int idPayment = scanner.nextInt();
+        String message = paiementController.deletePaiement(idPayment);
+        System.out.println(message);
+    }
+
+    public static void updatePaymentForm(){
+        System.out.println("Enter the id of payment to update: ");
+        int idPayment = scanner.nextInt();
+        System.out.println("Enter type of payment: ");
+        System.out.println("1 SALAIRE");
+        System.out.println("2 PRIME");
+        System.out.println("3 BONUS");
+        System.out.println("4 INDMNITE");
+        int option = scanner.nextInt();
+        System.out.println("Enter montant: ");
+        double montant = scanner.nextDouble();
+        scanner.nextLine();
+        System.out.println("Enter motif: ");
+        String motif = scanner.nextLine();
+        Date date = new Date();
+        System.out.println("Enter agent id: ");
+        int idAgent = scanner.nextInt();
+        scanner.nextLine();
+        System.out.println("Enter 1 if condition is valid enter 0 if not: ");
+        int num = scanner.nextInt();
+        scanner.nextLine();
+        boolean condationValid = (num == 1);
+        String message = paiementController.updatePaiement(idPayment, option, montant, motif, date, idAgent, condationValid);
+        System.out.println(message);
     }
 }

@@ -17,9 +17,8 @@ public class DepartementDaoImpl implements IDepartementDao {
     @Override
     public void save(Departement departement) {
 
-        try {
             String query = "INSERT INTO Departement (nom) VALUES(?)";
-            PreparedStatement stmt = connection.prepareStatement(query, PreparedStatement.RETURN_GENERATED_KEYS);
+        try (PreparedStatement stmt = connection.prepareStatement(query, PreparedStatement.RETURN_GENERATED_KEYS)){
             stmt.setString(1, departement.getNom());
             stmt.executeUpdate();
             try (ResultSet generatedKeys = stmt.getGeneratedKeys()){

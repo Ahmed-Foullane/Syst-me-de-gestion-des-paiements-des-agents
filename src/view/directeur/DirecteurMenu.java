@@ -6,40 +6,62 @@ public class DirecteurMenu {
     private static final Scanner sc = new Scanner(System.in);
 
     public static void directeurMenu(){
-        System.out.println( "---------------well Comme-------------");
+        System.out.println( "---------------well Comme Directeur-------------");
         System.out.println("-----------Select your choice---------");
         System.out.println("Enter Number 1 to create new department: ");
         System.out.println("Enter Number 2 to delete department: ");
         System.out.println("Enter Number 3 to search for department: ");
         System.out.println("Enter Number 4 to update department name: ");
-        System.out.println("Enter Number 5 to create agent: ");
-        int option = sc.nextInt();
+        System.out.println("Enter Number 5 to create responsible: ");
+        System.out.println("Enter number 6 to change department responsible: ");
+        System.out.println("Enter number 7 to creat payment for you or responsible: ");
+        System.out.println("Enter number 8 to delete payment: ");
+        System.out.println("Enter number 9 to update payment: ");
+        int option = 0;
+        try {
+        option =  sc.nextInt();
+        }catch (Exception e){
+            System.out.println("enter a valid number");
+            sc.nextLine();
+            directeurMenu();
+        }
         switch (option){
             case 1:
-                DepartementView.createDepartmentForm();
+                DirecteurView.createDepartmentForm();
                 directeurMenu();
                 break;
             case 2:
-                DepartementView.deleteDepartmentForm();
+                DirecteurView.deleteDepartmentForm();
                 directeurMenu();
                 break;
             case 3:
-                DepartementView.searchDepartmentByNameForm();
+                DirecteurView.searchDepartmentByNameForm();
                 directeurMenu();
                 break;
             case 4:
-                DepartementView.updateDepartmentForm();
+                DirecteurView.updateDepartmentForm();
                 directeurMenu();
                 break;
             case 5:
-                DepartementView.createResponsableForm();
+                DirecteurView.createResponsableForm();
+                directeurMenu();
+                break;
+            case 6:
+                DirecteurView.changeResponsible();
+                directeurMenu();
+                break;
+            case 7:
+                DirecteurView.createPaymentForm();
+                directeurMenu();
+            case 8:
+                DirecteurView.deletePaymentForm();
+                directeurMenu();
+            case 9:
+                DirecteurView.updatePaymentForm();
                 directeurMenu();
             default:
                 System.out.println("invalid option");
                 break;
         }
     }
-
-
-
 }

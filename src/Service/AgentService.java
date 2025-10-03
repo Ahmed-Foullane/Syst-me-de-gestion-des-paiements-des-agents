@@ -1,6 +1,7 @@
 package Service;
 
 import DAO.IAgentDao;
+import java.util.List;
 import java.util.Optional;
 import models.Agent;
 import models.Departement;
@@ -17,19 +18,15 @@ public class AgentService {
             this.agentRepository = agentRepository;
         }
 
-    public boolean create(String nomDepartment, String nom, String prenom, String email, String motDepasse) {
+    public boolean create(String nomDepartment, String nom, String prenom, String email, String motDepasse) throws Exception {
+            Optional<Agent>  departmentResponsible = departementService.getDepartmentResponsable(nomDepartment);
+            if (departmentResponsible.isPresent()){
+                throw new Exception("this department already has responsible it's " + departmentResponsible.get().getNom());
+            }
         Optional<Departement> dp = departementService.getByNom(nomDepartment);
         if (dp.isEmpty()) {
             return false;
         }
-
-//        TypeAgent typeAgent = switch (option) {
-//            case 1 -> TypeAgent.DIRECTEUR;
-//            case 2 -> TypeAgent.RESPONSABLE_DEPARTEMENT;
-//            case 3 -> TypeAgent.OUVRIER;
-//            default -> TypeAgent.STAGIAIRE;
-//        };
-
         Agent agentResponsable = new Agent(nom, prenom, email, motDepasse, TypeAgent.RESPONSABLE_DEPARTEMENT, dp.get());
         agentDao.save(agentResponsable);
         return true;
@@ -75,5 +72,10 @@ public class AgentService {
                return "updated successfully";
        }
            return "could not update this agent";
+    }
+
+
+    public List<Agent> findAgentByDepartment(int idDepartment){
+        return agentRepository.findByDepartement(idDepartment);
     }
 }

@@ -1,27 +1,23 @@
 package DAO.impl;
 
-import DAO.IDepartementDao;
 import DAO.IPaiementDao;
-import models.Departement;
-import models.Paiement;
-import utils.DbConnection;
-
 import java.sql.*;
+import models.Paiement;
 
 public class PaiementDaoImpl implements IPaiementDao {
-    private Connection connection;
-    public PaiementDaoImpl(){
-        this.connection = DbConnection.getConnection();
+    private final Connection connection;
+    public PaiementDaoImpl(Connection connection){
+
+        this.connection = connection;
     }
 
     @Override
     public void save(Paiement paiement) {
-        try{
             String query = "INSERT INTO Paiement (typePaiement, montant, datePaiement, motif, idAgent, conditionValidee) VALUES (?, ?, ?, ?, ?, ?)";
-            PreparedStatement stmt = connection.prepareStatement(query, PreparedStatement.RETURN_GENERATED_KEYS);
+        try (PreparedStatement stmt = connection.prepareStatement(query, PreparedStatement.RETURN_GENERATED_KEYS)) {
             stmt.setString(1, paiement.getType());
             stmt.setDouble(2, paiement.getMontant());
-            stmt.setDate(3, (Date) paiement.getDatePaiement());
+            stmt.setDate(3, new Date(paiement.getDatePaiement().getTime()));
             stmt.setString(4, paiement.getMotif());
             stmt.setInt(5, paiement.getAgent().getIdAgent());
             stmt.setBoolean(6, paiement.getCondationValid());
@@ -34,17 +30,39 @@ public class PaiementDaoImpl implements IPaiementDao {
                 }
             }
         }catch (SQLException e){
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
     }
 
     @Override
-    public int update(Paiement paiement) {
-        return 0;
+    public boolean update(Paiement paiement) {
+        int rowsUpdated = 0;
+        String query = "UPDATE Paiement SET typePaiement = ?, montant = ?, datePaiement = ?, motif = ?, idAgent = ?, conditionValidee = ? WHERE idPaiement = ?";
+        try (PreparedStatement stmt = connection.prepareStatement(query)) {
+            stmt.setString(1, paiement.getType());
+            stmt.setDouble(2, paiement.getMontant());
+            stmt.setDate(3, new Date(paiement.getDatePaiement().getTime()));
+            stmt.setString(4, paiement.getMotif());
+            stmt.setInt(5, paiement.getAgent().getIdAgent());
+            stmt.setBoolean(6, paiement.getCondationValid());
+            stmt.setInt(7, paiement.getIdPaiement());
+            rowsUpdated = stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return rowsUpdated > 0;
     }
 
     @Override
-    public boolean delete(int idPaiement) {
-        return false;
+    public boolean remove(int idPaiement) {
+        int rowUpdated = 0;
+        String query = "DELETE FROM Paiement WHERE idPaiement = ?";
+        try(PreparedStatement stmt = connection.prepareStatement(query)){
+            stmt.setInt(1, idPaiement);
+            rowUpdated = stmt.executeUpdate();
+        }catch (SQLException e){
+            throw new RuntimeException(e);
+        }
+        return rowUpdated > 0;
     }
 }

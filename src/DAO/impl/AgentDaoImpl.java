@@ -34,7 +34,7 @@ public class AgentDaoImpl implements IAgentDao {
                 }
             }
         }catch (SQLException e){
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
 
     }

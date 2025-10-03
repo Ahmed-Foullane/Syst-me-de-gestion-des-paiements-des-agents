@@ -11,8 +11,16 @@ public class ResponsibleMenu {
         System.out.println("Enter number 2 to delete agent: ");
         System.out.println("Enter number 3 to display agent profile: ");
         System.out.println("Enter number 4 to update agent: ");
+        System.out.println("Enter number 5 to create payment: ");
+        System.out.println("Enter number 6 to delete payment: ");
+        System.out.println("Enter number 7 to update payment: ");
+        System.out.println("Enter number 0 to test: ");
         int option = sc.nextInt();
         switch (option){
+            case 0:
+                ResponsibleView.test();
+                responsibleMenu();
+                break;
             case 1:
                 ResponsibleView.createAgentForm();
                 responsibleMenu();
@@ -28,6 +36,19 @@ public class ResponsibleMenu {
             case 4:
                 ResponsibleView.updateAgentForm();
                 responsibleMenu();
+                break;
+            case 5:
+                ResponsibleView.createPaymentForm();
+                responsibleMenu();
+                break;
+            case 6:
+                ResponsibleView.deletePaymentForm();
+                responsibleMenu();
+                break;
+            case 7:
+                ResponsibleView.updatePaymentForm();
+                responsibleMenu();
+                break;
             default:
                 System.out.println("invalid option");
                 break;
