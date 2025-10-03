@@ -10,6 +10,7 @@ import Service.AgentService;
 import Service.AuthService;
 import Service.DepartementService;
 import Service.PaiementService;
+import Storage.Data;
 import controller.AgentController;
 import controller.AuthController;
 import controller.DepartementController;
@@ -27,7 +28,7 @@ import utils.DbConnection;
 public class ApplicationInitializer {
     private static Connection connection;
 
-
+    private static Data data;
     private static IAgentDao agentDao;
     private static IDepartementDao departementDao;
     private static IPaiementDao paiementDao;
@@ -74,10 +75,12 @@ public class ApplicationInitializer {
         authService = new AuthService(authRepository);
         authController = new AuthController(authService);
 
+        data = Data.getInstance();
+
         // controllers
-        agentController = new AgentController(agentService, departementService);
+        agentController = new AgentController(agentService, departementService, data);
         departementController = new DepartementController(departementService);
-        paiementController = new PaiementController(paiementService);
+        paiementController = new PaiementController(paiementService, data);
 
 
     }

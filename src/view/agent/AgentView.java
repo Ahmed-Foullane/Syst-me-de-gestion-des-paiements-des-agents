@@ -14,20 +14,14 @@ public class AgentView {
     private static final Scanner scanner = new Scanner(System.in);
 
     public static void showPersonalInfo(){
-        System.out.println("Enter your agent id: ");
-        int id = scanner.nextInt();
-        var agent = agentController.getAgentById(id);
-        if (agent.isPresent()){
+        var agent = agentController.getAgent();
             System.out.println(agent.get());
-        }else{
-            System.out.println("No agent found with this id");
-        }
+
     }
 
     public static void showDepartment(){
-        System.out.println("Enter your agent id: ");
-        int id = scanner.nextInt();
-        var agent = agentController.getAgentById(id);
+
+        var agent = agentController.getAgent();
         if (agent.isPresent()){
             System.out.println(agent.get().getDepartement());
         }else{
@@ -36,36 +30,30 @@ public class AgentView {
     }
 
     public static void showPaymentHistory(){
-        System.out.println("Enter your agent id: ");
-        int id = scanner.nextInt();
-        List<Paiement> list = paiementController.getPaymentHistoryByAgent(id);
+
+        List<Paiement> list = paiementController.getPaymentHistoryByAgent();
         printPayments(list);
     }
 
     public static void filterPaymentsByType(){
-        System.out.println("Enter your agent id: ");
-        int id = scanner.nextInt();
         System.out.println("Filter by type: 1 SALAIRE | 2 PRIME | 3 BONUS | 4 INDMNITE");
         int option = scanner.nextInt();
-        List<Paiement> list = paiementController.getPaymentHistoryByAgentFilteredByType(id, option);
+        List<Paiement> list = paiementController.getPaymentHistoryByAgentFilteredByType( option);
         printPayments(list);
     }
 
     public static void sortPaymentsByAmount(){
-        System.out.println("Enter your agent id: ");
-        int id = scanner.nextInt();
+
         System.out.println("Enter 1 for ascending, 0 for descending order: ");
         int asc = scanner.nextInt();
-        List<Paiement> list = paiementController.getPaymentHistoryByAgentSortedByAmount(id, asc == 1);
+        List<Paiement> list = paiementController.getPaymentHistoryByAgentSortedByAmount(asc == 1);
         printPayments(list);
     }
 
     public static void sortPaymentsByDate(){
-        System.out.println("Enter your agent id: ");
-        int id = scanner.nextInt();
         System.out.println("Enter 1 for ascending, 0 for descending order: ");
         int asc = scanner.nextInt();
-        List<Paiement> list = paiementController.getPaymentHistoryByAgentSortedByDate(id, asc == 1);
+        List<Paiement> list = paiementController.getPaymentHistoryByAgentSortedByDate(asc == 1);
         printPayments(list);
     }
 

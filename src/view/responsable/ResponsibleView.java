@@ -49,7 +49,7 @@ public class ResponsibleView {
     public static void searchAgentByIdForm(){
         System.out.println("Enter the id of agent to display his profile: ");
         int id = scanner.nextInt();
-        Optional<Agent> agent = agentController.getAgentById(id);
+        Optional<Agent> agent = agentController.getAgent();
         if (agent.isPresent()){
             System.out.println(agent.get());
         }else{
@@ -61,7 +61,7 @@ public class ResponsibleView {
         System.out.println("Enter the id of agent to update: ");
         int id = scanner.nextInt();
         scanner.nextLine();
-        Optional<Agent> agent = agentController.getAgentById(id);
+        Optional<Agent> agent = agentController.getAgent();
         if (agent.isPresent()){
             System.out.println(agent.get());
             System.out.println("enter new agent department name: ");

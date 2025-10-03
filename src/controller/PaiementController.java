@@ -3,13 +3,17 @@ package controller;
 import Service.PaiementService;
 import java.util.Date;
 import java.util.List;
+
+import Storage.Data;
 import models.Paiement;
 
 public class PaiementController {
     PaiementService paiementService;
+    Data data;
 
-    public PaiementController(PaiementService paiementService){
+    public PaiementController(PaiementService paiementService, Data data){
         this.paiementService = paiementService;
+        this.data = data;
     }
 
     public void test(){
@@ -51,19 +55,19 @@ public class PaiementController {
         }
     }
 
-    public List<Paiement> getPaymentHistoryByAgent(int agentId){
-        return paiementService.getHistoryByAgent(agentId);
+    public List<Paiement> getPaymentHistoryByAgent(){
+        return paiementService.getHistoryByAgent(data.getAgent().getIdAgent());
     }
 
-    public List<Paiement> getPaymentHistoryByAgentFilteredByType(int agentId, int typeOption){
-        return paiementService.getHistoryByAgentFilteredByType(agentId, typeOption);
+    public List<Paiement> getPaymentHistoryByAgentFilteredByType(int typeOption){
+        return paiementService.getHistoryByAgentFilteredByType(data.getAgent().getIdAgent(), typeOption);
     }
 
-    public List<Paiement> getPaymentHistoryByAgentSortedByAmount(int agentId, boolean ascending){
-        return paiementService.getHistoryByAgentSortedByAmount(agentId, ascending);
+    public List<Paiement> getPaymentHistoryByAgentSortedByAmount( boolean ascending){
+        return paiementService.getHistoryByAgentSortedByAmount(data.getAgent().getIdAgent(), ascending);
     }
 
-    public List<Paiement> getPaymentHistoryByAgentSortedByDate(int agentId, boolean ascending){
-        return paiementService.getHistoryByAgentSortedByDate(agentId, ascending);
+    public List<Paiement> getPaymentHistoryByAgentSortedByDate( boolean ascending){
+        return paiementService.getHistoryByAgentSortedByDate(data.getAgent().getIdAgent(), ascending);
     }
 }

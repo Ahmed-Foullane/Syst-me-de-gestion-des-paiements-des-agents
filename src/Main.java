@@ -14,7 +14,7 @@ public class Main {
         if (data.getAgent().getTypeAgent().equals(TypeAgent.DIRECTEUR.getLabel())){
           DirecteurMenu.directeurMenu();
         }else if(data.getAgent().getTypeAgent().equals(TypeAgent.OUVRIER.getLabel()) || data.getAgent().getTypeAgent().equals(TypeAgent.STAGIAIRE.getLabel())) {
-            AuthMenu.authMenu();
+            AgentMenu.agentMenu();
         }else if (data.getAgent().getTypeAgent().equals(TypeAgent.RESPONSABLE_DEPARTEMENT.getLabel())){
            ResponsibleMenu.responsibleMenu();
         }

@@ -2,16 +2,21 @@ package controller;
 
 import Service.AgentService;
 import Service.DepartementService;
+
 import java.util.Optional;
+
+import Storage.Data;
 import models.Agent;
 
 public class AgentController {
     private AgentService agentService;
     private DepartementService departementService;
+    private Data data;
 
-    public AgentController(AgentService agentService, DepartementService departementService){
+    public AgentController(AgentService agentService, DepartementService departementService, Data data){
         this.agentService = agentService;
         this.departementService = departementService;
+        this.data = data;
     }
 
     public String createResponsable(String nomDepartment, String nom, String prenom, String email, String motDepasse) {
@@ -41,9 +46,9 @@ public class AgentController {
         }
     }
 
-    public Optional<Agent> getAgentById(int id){
+    public Optional<Agent> getAgent(){
         try {
-          return agentService.getById(id);
+          return agentService.getById(data.getAgent().getIdAgent());
         }catch (Exception e){
             e.printStackTrace();
             return Optional.empty();
