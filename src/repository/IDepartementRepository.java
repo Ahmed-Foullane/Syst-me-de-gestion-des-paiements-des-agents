@@ -15,4 +15,6 @@ public interface IDepartementRepository {
 
     Optional<Agent> getDepartmentResponsible(String nomDepartment);
 
+
+
 }

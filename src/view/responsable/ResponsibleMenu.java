@@ -1,5 +1,7 @@
 package view.responsable;
 
+import utils.BoldText;
+import utils.ConsoleColors;
 import view.App;
 
 import java.util.Scanner;
@@ -8,15 +10,39 @@ public class ResponsibleMenu {
     private static final Scanner sc = new Scanner(System.in);
 
     public static void responsibleMenu(){
-        System.out.println("----well come responsible----");
-        System.out.println("Enter number 1 to create agent: ");
-        System.out.println("Enter number 2 to delete agent: ");
-        System.out.println("Enter number 3 to display agent profile: ");
-        System.out.println("Enter number 4 to update agent: ");
-        System.out.println("Enter number 5 to create payment: ");
-        System.out.println("Enter number 6 to delete payment: ");
-        System.out.println("Enter number 7 to update payment: ");
-        System.out.println("Enter number 0 to exit: ");
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + "  =======================================" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " |"
+                + ConsoleColors.YELLOW + BoldText.BOLD + "       WELCOME RESPONSIBLE MENU       "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " |====================================|" + ConsoleColors.RESET);
+
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " | "
+                + ConsoleColors.GREEN + BoldText.BOLD + "1 Create agent                       "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " | "
+                + ConsoleColors.GREEN + BoldText.BOLD + "2 Delete agent                       "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " | "
+                + ConsoleColors.GREEN + BoldText.BOLD + "3 Display agent profile               "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " | "
+                + ConsoleColors.GREEN + BoldText.BOLD + "4 Update agent                        "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " | "
+                + ConsoleColors.GREEN + BoldText.BOLD + "5 Create payment                      "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " | "
+                + ConsoleColors.GREEN + BoldText.BOLD + "6 Delete payment                      "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " | "
+                + ConsoleColors.GREEN + BoldText.BOLD + "7 Update payment                      "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " | "
+                + ConsoleColors.GREEN + BoldText.BOLD + "0 Exit                               "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + "  =======================================" + ConsoleColors.RESET);
+
+
         int option = 0;
         try {
             option =  sc.nextInt();
@@ -57,6 +83,10 @@ public class ResponsibleMenu {
             case 7:
                 ResponsibleView.updatePaymentForm();
                 responsibleMenu();
+                break;
+            case 8:
+                ResponsibleView.getAllPaymentsAvrage();
+                System.out.println("payments");
                 break;
             default:
                 System.out.println("invalid option");

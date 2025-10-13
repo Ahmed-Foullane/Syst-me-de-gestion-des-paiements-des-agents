@@ -147,4 +147,8 @@ public class ResponsibleView {
         String message = paiementController.updatePaiement(idPayment, option, montant, motif, date, idAgent, condationValid);
         System.out.println(message);
     }
+
+    public static void getAllPaymentsAvrage(){
+        agentController.displayAllPaymentsAvrage();
+    }
 }

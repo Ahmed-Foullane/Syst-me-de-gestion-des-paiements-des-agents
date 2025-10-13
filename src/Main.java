@@ -5,4 +5,4 @@ public class Main {
         App.main(new String[0]);
     }
 
- }
+}

@@ -64,5 +64,9 @@ public class AgentController {
     }
 
 
+    public void displayAllPaymentsAvrage(){
+        agentService.findAvrageSalaryBydepartment(1);
+    }
+
 
 }

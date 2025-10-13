@@ -63,12 +63,12 @@ public class ApplicationInitializer {
         agentDao = new AgentDaoImpl(connection);
         agentRepository = new AgentRepositoryImpl(connection);
         departementService = new DepartementService(departementDao, departementRepository, agentDao, agentRepository);
-        agentService = new AgentService(agentDao, departementService, agentRepository);
 
         // paiement
         paiementDao = new PaiementDaoImpl(connection);
         paiementRepository = new repository.impl.PaiementRepositoryImpl(connection);
         paiementService = new PaiementService(paiementDao, paiementRepository, agentService);
+        agentService = new AgentService(agentDao, departementService, agentRepository, paiementService);
 
         // auth
         authRepository = new AuthRepositoryImpl(connection);

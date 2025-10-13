@@ -1,6 +1,8 @@
 package view.agent;
 
 import com.sun.tools.javac.Main;
+import utils.BoldText;
+import utils.ConsoleColors;
 import view.App;
 
 import java.util.Scanner;
@@ -9,14 +11,35 @@ public class AgentMenu {
     private static final Scanner sc = new Scanner(System.in);
 
     public static void agentMenu(){
-        System.out.println("----welcome agent----");
-        System.out.println("Enter number 1 to consult personal info");
-        System.out.println("Enter number 2 to consult department");
-        System.out.println("Enter number 3 to view full payment history");
-        System.out.println("Enter number 4 to filter payments by type");
-        System.out.println("Enter number 5 to sort payments by amount");
-        System.out.println("Enter number 6 to sort payments by date");
-        System.out.println("Enter number 0 to exit: ");
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + "  ================================" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " |"
+                + ConsoleColors.YELLOW + BoldText.BOLD + "       WELCOME AGENT MENU       "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " |================================|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " | "
+                + ConsoleColors.GREEN + BoldText.BOLD + "1 Consult personal info        "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " | "
+                + ConsoleColors.GREEN + BoldText.BOLD + "2 Consult department           "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " | "
+                + ConsoleColors.GREEN + BoldText.BOLD + "3 View full payment history    "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " | "
+                + ConsoleColors.GREEN + BoldText.BOLD + "4 Filter payments by type      "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " | "
+                + ConsoleColors.GREEN + BoldText.BOLD + "5 Sort payments by amount      "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " | "
+                + ConsoleColors.GREEN + BoldText.BOLD + "6 Sort payments by date        "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " | "
+                + ConsoleColors.GREEN + BoldText.BOLD + "0 Exit                         "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + "  ================================" + ConsoleColors.RESET);
+
+
         int option = 0;
         try {
             option =  sc.nextInt();

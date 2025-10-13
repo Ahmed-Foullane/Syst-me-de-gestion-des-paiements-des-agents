@@ -1,10 +1,14 @@
 package Service;
 
 import DAO.IAgentDao;
+
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import models.Agent;
 import models.Departement;
+import models.Paiement;
 import models.TypeAgent;
 import repository.IAgentRepository;
 
@@ -12,10 +16,13 @@ public class AgentService {
         private IAgentDao agentDao;
         DepartementService departementService;
         IAgentRepository agentRepository;
-        public AgentService(IAgentDao agentDao, DepartementService departementService, IAgentRepository agentRepository){
+        PaiementService paiementService;
+
+        public AgentService(IAgentDao agentDao, DepartementService departementService, IAgentRepository agentRepository, PaiementService paiementService){
             this.agentDao = agentDao;
             this.departementService = departementService;
             this.agentRepository = agentRepository;
+            this.paiementService = paiementService;
         }
 
     public boolean create(String nomDepartment, String nom, String prenom, String email, String motDepasse) throws Exception {
@@ -77,5 +84,14 @@ public class AgentService {
 
     public List<Agent> findAgentByDepartment(int idDepartment){
         return agentRepository.findByDepartement(idDepartment);
+
+    }
+
+    public void findAvrageSalaryBydepartment(int idDepartment){
+        System.out.println(findAgentByDepartment(idDepartment).size());
+        System.out.println(paiementService.getHistoryByAgentSortedByDate(2, true).size());
+    findAgentByDepartment(idDepartment).stream().forEach(agent ->
+        System.out.println( agent.getPrenom()+"   " +paiementService.getHistoryByAgentSortedByDate(2, true).stream().mapToDouble(Paiement::getMontant).sum())
+    );
     }
 }

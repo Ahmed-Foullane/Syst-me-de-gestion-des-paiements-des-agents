@@ -1,12 +1,23 @@
 package view.auth;
 
+import utils.BoldText;
+import utils.ConsoleColors;
+
 import java.util.Scanner;
 
 public class AuthMenu {
     private static final Scanner scanner = new Scanner(System.in);
     public static void authMenu(){
-        System.out.println("--well come to auth menu--");
-        System.out.println("Enter number 1 to login: ");
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + "  ================================" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " |"
+                + ConsoleColors.YELLOW + BoldText.BOLD + "       WELCOME To AUTH MENU     "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " |================================|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + " | "
+                + ConsoleColors.GREEN + BoldText.BOLD + "1. Login                       "
+                + ConsoleColors.BLUE + BoldText.BOLD + "|" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.BLUE + BoldText.BOLD + "  ================================" + ConsoleColors.RESET);
+
         int option = 0;
         try {
             option =  scanner.nextInt();
